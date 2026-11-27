@@ -1,0 +1,24 @@
+name: continues integration
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  run_tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code ophalen
+        uses: actions/checkout@v7
+
+      - name: Installeer nodejs
+        uses: action/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: tests uitvoeren
+        run: npm test
