@@ -17,7 +17,11 @@ jobs:
         run: echo "Gebruiker: $(whoami)"
 
       - name: Besturingssysteem tonen
-        run: echo "OS:" && cat /etc/os-release
+        run: |
+          echo "OS:"
+          cat /etc/os-release
 
       - name: Inhoud van de werkmap tonen
-        run: echo "Werkmap:" && ls -la
+        run: |
+          echo "Werkmap:"
+          ls -la
